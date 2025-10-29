@@ -1,0 +1,27 @@
+DATA SEGMENT
+    SUM DW 0
+DATA ENDS
+
+CODE SEGMENT
+ASSUME CS:CODE, DS:DATA
+
+START:
+    MOV AX, DATA
+    MOV DS, AX
+
+    MOV CX, 11       ; 
+    MOV AX, 15       ; 
+    MOV BX, 0        ; 
+
+ADD_LOOP:
+    ADD BX, AX
+    INC AX
+    LOOP ADD_LOOP
+
+    MOV SUM, BX
+
+    MOV AH, 4CH
+    INT 21H
+
+CODE ENDS
+END START
